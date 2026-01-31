@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Self-Healing Support Supervisor - Web UI
 
-## Getting Started
+Production-ready Next.js dashboard for the Self-Healing Support Supervisor agentic AI system.
 
-First, run the development server:
+## Features
+
+- **Dashboard**: Real-time overview of system status and agent loop
+- **Signals**: Ingest new signals (OBSERVE phase)
+- **Agent Analysis**: Run pattern detection and hypothesis formulation (REASON + DECIDE phases)
+- **Actions**: Review and approve proposed actions with human-in-the-loop (ACT phase)
+- **Explainability**: Full transparency into agent reasoning (EXPLAIN phase)
+- **Incidents**: Track and manage open incidents
+- **Knowledge Base**: Search long-term memory of resolved issues
+
+## Tech Stack
+
+- **Next.js 15** with App Router
+- **React 19** with TypeScript
+- **TailwindCSS** for styling
+- **Fetch API** for backend communication
+
+## Quick Start
+
+### 1. Install Dependencies
+
+```bash
+cd ui
+npm install
+```
+
+### 2. Configure Environment
+
+Create `.env.local`:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+### 3. Start Backend
+
+Make sure the FastAPI backend is running:
+
+```bash
+cd ..
+python -m supervisor.api.server
+```
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+ui/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Dashboard
+│   ├── signals/           # Signal ingestion
+│   ├── agent/             # Agent analysis
+│   ├── actions/           # Action approval
+│   ├── explain/           # Explainability
+│   ├── incidents/         # Incident management
+│   └── knowledge/         # Knowledge base
+├── components/
+│   ├── Layout.tsx         # Main layout with navigation
+│   └── ui.tsx             # Shared UI components
+└── lib/
+    └── api.ts             # API client with TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo Workflow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Ingest Signals** (`/signals`)
+   - Submit test signals representing migration issues
+   - Use checkout/auth-related scenarios for best demo
 
-## Deploy on Vercel
+2. **Run Analysis** (`/agent`)
+   - Set time window to 24 hours
+   - Click "Run Agent Analysis"
+   - Observe pattern detection and hypothesis formulation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Review Actions** (`/actions`)
+   - See proposed actions with safety warnings
+   - Select actions to approve
+   - Execute with human approval
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Understand Reasoning** (`/explain`)
+   - Explore collapsible sections
+   - See confidence justification
+   - Understand why approval was required
+
+5. **Track Incidents** (`/incidents`)
+   - View open incidents
+   - Monitor resolution status
+
+6. **Search Knowledge** (`/knowledge`)
+   - Search for patterns and solutions
+   - See validation tracking
+
+## Safety Features
+
+- Clear human-in-the-loop controls
+- Risk level indicators (LOW/MEDIUM/HIGH)
+- Safety warnings for high-risk actions
+- Full explainability for all decisions
+- No auto-execution without approval
+
+## Customization
+
+### Update Backend URL
+
+Edit `.env.local`:
+```
+NEXT_PUBLIC_API_URL=https://your-backend-url.com
+```
+
+### Styling
+
+All components use TailwindCSS. Customize in `tailwind.config.ts` or component-level classes.
+
+## Troubleshooting
+
+### "Failed to fetch" errors
+
+- Ensure backend is running at `http://localhost:8000`
+- Check browser console for CORS issues
+- Verify `.env.local` has correct API URL
+
+### Build errors
+
+```bash
+rm -rf .next node_modules
+npm install
+npm run dev
+```
+
+## License
+
+MIT
